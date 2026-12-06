@@ -1,0 +1,24 @@
+{
+  "name": "smart-grocery-manager",
+  "version": "1.0.0",
+  "private": true,
+  "workspaces": [
+    "apps/web",
+    "apps/api"
+  ],
+  "scripts": {
+    "dev": "concurrently \"npm run dev:web\" \"npm run dev:api\"",
+    "dev:web": "npm run dev --workspace @smart-grocery/web",
+    "dev:api": "npm run start:dev --workspace @smart-grocery/api",
+    "build": "npm run build --workspace @smart-grocery/web && npm run build --workspace @smart-grocery/api",
+    "build:web": "npm run build --workspace @smart-grocery/web",
+    "build:api": "npm run build --workspace @smart-grocery/api",
+    "db:generate": "npm run prisma:generate --workspace @smart-grocery/api",
+    "db:migrate": "npm run prisma:migrate --workspace @smart-grocery/api",
+    "db:push": "npm run prisma:push --workspace @smart-grocery/api",
+    "db:seed": "npm run prisma:seed --workspace @smart-grocery/api"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  }
+}

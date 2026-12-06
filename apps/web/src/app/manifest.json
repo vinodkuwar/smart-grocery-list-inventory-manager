@@ -1,0 +1,8 @@
+{
+  "name": "Gather Grocery Manager",
+  "short_name": "Gather",
+  "start_url": "/dashboard",
+  "display": "standalone",
+  "background_color": "#f7f9f6",
+  "theme_color": "#237a57"
+}

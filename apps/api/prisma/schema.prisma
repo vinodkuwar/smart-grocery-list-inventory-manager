@@ -1,0 +1,109 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        String            @id @default(cuid())
+  name      String
+  email     String            @unique
+  password  String
+  createdAt DateTime          @default(now())
+  members   HouseholdMember[]
+
+  @@index([email])
+}
+
+model Household {
+  id        String            @id @default(cuid())
+  name      String
+  createdAt DateTime          @default(now())
+  members   HouseholdMember[]
+  inventory InventoryItem[]
+  shopping  ShoppingListItem[]
+  prices    PriceHistory[]
+}
+
+model HouseholdMember {
+  id          String    @id @default(cuid())
+  userId      String
+  householdId String
+  role        String    @default("MEMBER")
+  user        User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  household   Household @relation(fields: [householdId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, householdId])
+  @@index([householdId])
+  @@index([userId])
+}
+
+model InventoryItem {
+  id            String    @id @default(cuid())
+  name          String
+  category      String
+  quantity      Float
+  unit          String
+  minimumStock  Float     @default(1)
+  purchasePrice Float     @default(0)
+  expiryDate    DateTime
+  location      String    @default("Pantry")
+  householdId   String
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+  household     Household @relation(fields: [householdId], references: [id], onDelete: Cascade)
+
+  @@index([householdId, category])
+  @@index([householdId, expiryDate])
+  @@index([householdId, name])
+}
+
+model ShoppingListItem {
+  id          String    @id @default(cuid())
+  name        String
+  quantity    Float     @default(1)
+  unit        String    @default("pcs")
+  category    String    @default("Pantry")
+  price       Float     @default(0)
+  purchased   Boolean   @default(false)
+  householdId String
+  createdAt   DateTime  @default(now())
+  household   Household @relation(fields: [householdId], references: [id], onDelete: Cascade)
+
+  @@index([householdId, purchased])
+}
+
+model Recipe {
+  id           String             @id @default(cuid())
+  name         String
+  description  String
+  instructions String
+  prepTime     Int
+  servings     Int
+  ingredients  RecipeIngredient[]
+}
+
+model RecipeIngredient {
+  id       String @id @default(cuid())
+  recipeId String
+  name     String
+  quantity Float  @default(1)
+  unit     String @default("pcs")
+  recipe   Recipe @relation(fields: [recipeId], references: [id], onDelete: Cascade)
+
+  @@index([recipeId])
+}
+
+model PriceHistory {
+  id          String    @id @default(cuid())
+  itemName    String
+  price       Float
+  recordedAt  DateTime  @default(now())
+  householdId String
+  household   Household @relation(fields: [householdId], references: [id], onDelete: Cascade)
+
+  @@index([householdId, itemName, recordedAt])
+}

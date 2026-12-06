@@ -1,0 +1,26 @@
+# Dependencies
+node_modules/
+
+# Build outputs & caches
+.next/
+dist/
+out/
+coverage/
+*.tsbuildinfo
+
+# Environment files (keep .env.example templates)
+.env
+.env.*
+!.env.example
+
+# Logs & local databases
+*.log
+npm-debug.log*
+apps/api/prisma/*.db
+*.db
+*.sqlite
+*.sqlite3
+
+# OS & editor clutter
+.DS_Store
+Thumbs.db
